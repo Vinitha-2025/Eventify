@@ -1,4 +1,8 @@
 export const getEvents = async () => {
+    console.log(
+    "BuildFree API Key:",
+    import.meta.env.VITE_BUILDFREE_API_KEY ? "Loaded" : "Missing"
+)
     const response = await fetch(
         "https://api.buildfree.dev/api/v1/public/eventify/events",
         {
