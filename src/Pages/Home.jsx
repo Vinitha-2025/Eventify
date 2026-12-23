@@ -46,7 +46,7 @@ function Home(){
                     const data = await getEvents()
                     const featuredEvents = data.filter((item) =>
                         item.data.description?.toLowerCase().trim() === "feature"
-                    ).slice(9)
+                    ).slice(0,6)
                     setEvents(featuredEvents)
                 } catch (error) {
                     console.log("Error fetching featured events:", error)
