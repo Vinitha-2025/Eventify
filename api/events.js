@@ -1,5 +1,9 @@
 export default async function handler(req, res) {
     try {
+        console.log(
+    "BuildFree server key:",
+    process.env.BUILDFREE_API_KEY ? "Loaded" : "Missing"
+)
         const response = await fetch(
             "https://api.buildfree.dev/api/v1/public/eventify/events",
             {
