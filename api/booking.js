@@ -36,7 +36,8 @@ export default async function handler(req, res) {
         console.error("Booking API Error:", error);
 
         return res.status(500).json({
-            message: error.message || "Booking request failed"
+            message: error.message || "Booking request failed",
+            details: error.response?.data || error.stack
         });
     }
 }
