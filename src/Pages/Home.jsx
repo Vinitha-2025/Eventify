@@ -12,7 +12,7 @@ import Entertainment from '../assets/Entertainment.png'
 import Sports from '../assets/Sports.png'
 import Festival from '../assets/Festival.png'
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { getEvents } from '../api/eventApi'
 import { motion } from 'framer-motion'
 
@@ -40,23 +40,31 @@ function Home(){
         }
     }
 
+    const fetchEvents = useCallback(async (retry=false) => {
+      try {
+          setError("")
+
+          if(retry){
+             setLoading(true)
+          }
+          const data = await getEvents({
+             forceRefresh:retry
+          })
+         const featuredEvents = data.filter((item) =>
+              item.data.description?.toLowerCase().trim() === "feature"
+         ).slice(0,6)
+          setEvents(featuredEvents)
+      } catch (error) {
+          console.error("Error fetching featured events:", error)
+         setError("Unable to load featured events. Please try again.")
+     } finally {
+         setLoading(false)
+       }
+    },[])
+
     useEffect(() => {
-            const fetchEvents = async () => {
-                try {
-                    const data = await getEvents()
-                    const featuredEvents = data.filter((item) =>
-                        item.data.description?.toLowerCase().trim() === "feature"
-                    ).slice(0,6)
-                    setEvents(featuredEvents)
-                } catch (error) {
-                    console.log("Error fetching featured events:", error)
-                    setError(error.message || "Unable to load featured events.")
-                } finally {
-                    setLoading(false)
-                }
-            }
-            fetchEvents()
-        }, [])
+        fetchEvents()
+    }, [fetchEvents])
 
     return(
         <div>
@@ -180,19 +188,41 @@ function Home(){
                     <p className='text-sm md:text-base lg:text-lg mb-5'>Discover our beautiful selection of top-rated venues and events packages that <br className='hidden md:block'/> guarantee exceptional experiences.</p>
                 </article>
                 <motion.div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5'>
-                    {loading && (
-                    <p className="col-span-full text-center py-10 text-violet-700">
-                        Loading featured events...
-                    </p>
+                
+                {/* Skeleton Cards */}
+                {loading && events.length === 0 && (
+                    [...Array(6)].map((_, index) => (
+                        <div key={index}
+                            className="rounded-xl bg-violet-200 overflow-hidden animate-pulse">
+                            <div className="w-full h-70 bg-violet-300"></div>
+
+                            <div className="p-4 space-y-3">
+                                <div className="h-5 bg-violet-300 rounded w-3/4"></div>
+                                <div className="h-4 bg-violet-300 rounded w-1/2"></div>
+                                <div className="h-4 bg-violet-300 rounded w-2/3"></div>
+
+                                <div className="flex justify-between items-center pt-3">
+                                    <div className="h-6 bg-violet-300 rounded w-1/4"></div>
+                                    <div className="h-10 bg-violet-300 rounded-xl w-24"></div>
+                                </div>
+                            </div>
+                        </div>
+                    ))
                 )}
 
                 {error && (
-                    <p className="col-span-full text-center py-10 text-red-600">
-                        {error}
-                    </p>
+                    <div className="col-span-full text-center py-10">
+                        <p className="col-span-full text-center py-10 text-red-600">
+                            {error}
+                        </p>
+                        <button onClick={()=>fetchEvents(true)} disabled={loading}
+                            className='bg-violet-700 text-white px-5 py-2 rounded-xl hover:bg-violet-800 disabled:opacity-50'>
+                                {loading ? "Retrying..." : "Try Again"}
+                        </button>
+                    </div>
                 )}
             
-                {!loading && !error && events.map((item,index) => {
+                {events.map((item,index) => {
                     const event = item.data
                     const image=item.media?.[0]?.url
                     return (
@@ -326,91 +356,3 @@ function Home(){
 }
 
 export default Home
-
-
-{/* <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5'> */}
-                    {/* Event 1 */}
-                    {/* <section className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
-                        <img src={Belgium} alt="Upcoming Festival" className='w-full h-70 object-cover rounded-t-xl'/>
-                        <div className='p-2 pl-4'>
-                            <h2 className='font-bold text-base md:text-lg lg:text-xl'>Tomorrowland</h2>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> Boom, Belgium</p>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> July 2027</p>
-                            <article className='flex justify-between items-center gap-3 mt-3'>
-                                <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹15,750</h3>
-                                <button className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>Book Now</button>
-                            </article>
-                        </div>
-                    </section> */}
-                    
-                    {/* Event 2 */}
-                    {/* <section className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
-                        <img src={Goa} alt="Upcoming Festival" className='w-full h-70 object-cover rounded-t-xl'/>
-                        <div className='p-2 pl-4'>
-                            <h2 className='font-bold text-base md:text-lg lg:text-xl'>Sunburn Festival</h2>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> Goa, India</p>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> December 2026</p>
-                            <article className='flex justify-between items-center gap-3 mt-3'>
-                                <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹2,500</h3>
-                                <button className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>Book Now</button>
-                            </article>
-                        </div>
-                    </section> */}
-                    
-                    {/* Event 3 */}
-                    {/* <section className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
-                        <img src={Jaipur} alt="Upcoming Festival" className='w-full h-70 object-cover rounded-t-xl'/>
-                        <div className='p-2 pl-4'>
-                            <h2 className='font-bold text-base md:text-lg lg:text-xl'>Jaipur Literature Festival</h2>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> Jaipur, India</p>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> January 2027</p>
-                            <article className='flex justify-between items-center gap-3 mt-3'>
-                                <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹500</h3>
-                                <button className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>Book Now</button>
-                            </article>
-                        </div>
-                    </section> */}
-                    
-                    {/* Event 4 */}
-                    {/* <section className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
-                        <img src={Singa} alt="Upcoming Festival" className='w-full h-70 object-cover rounded-t-xl'/>
-                        <div className='p-2 pl-4'>
-                            <h2 className='font-bold text-base md:text-lg lg:text-xl'>Singapore Grand Prix</h2>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> Singapore</p>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> January 2027</p>
-                            <article className='flex justify-between items-center gap-3 mt-3'>
-                                <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹8,850</h3>
-                                <button className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>Book Now</button>
-                            </article>
-                        </div>
-                    </section> */}
-                    
-                    {/* Event 5 */}
-                    {/* <section className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
-                        <img src={India} alt="Upcoming Festival" className='w-full h-70 object-cover rounded-t-xl'/>
-                        <div className='p-2 pl-4'>
-                            <h2 className='font-bold text-base md:text-lg lg:text-xl'>Art Fair</h2>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> New Delhi, India</p>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> January 2027</p>
-                            <article className='flex justify-between items-center gap-3 mt-3'>
-                                <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹500</h3>
-                                <button className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>Book Now</button>
-                            </article>
-                        </div>
-                    </section> */}
-                    
-                    {/* Event 6 */}
-                    {/* <section className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
-                        <img src={US} alt="Upcoming Festival" className='w-full h-70 object-cover rounded-t-xl'/>
-                        <div className='p-2 pl-4'>
-                            <h2 className='font-bold text-base md:text-lg lg:text-xl'>Art Basel</h2>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> Miami Beach, USA</p>
-                            <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> December 2027</p>
-                            <article className='flex justify-between items-center gap-3 mt-3'>
-                                <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹7,200</h3>
-                                <button className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>Book Now</button>
-                            </article>
-                        </div>
-                    </section>
-                    
-                </div> */}

@@ -135,7 +135,7 @@ function Events(){
                                         <article className='flex justify-between items-center gap-3 mt-3'>
                                             <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹ {Number(event.price).toLocaleString("en-IN")}</h3>
                                             <button disabled={isEnded} onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
-                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-600 text-white border-gray-800 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
+                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-500 text-white border-gray-600 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
                                                 {isEnded ? "Ended" : "Book Now"}
                                             </button>
                                         </article>
