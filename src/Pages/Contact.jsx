@@ -9,7 +9,7 @@ function Contact(){
     return(
         <div className='flex justify-around items-center min-h-screen bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white overflow-hidden'>
             <div className='w-full max-w-6xl mx-auto px-4 md:px-10 py-10 md:py-15'>
-                <section className="flex flex-col md:flex-row justify-between gap-6 md:gap-8 lg:gap-12">
+                <section className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 lg:gap-12">
                     {/* Get in Touch */}
                     <section className="w-full md:w-1/2 min-w-0">
                         <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">Contact Us</h1>
@@ -22,7 +22,7 @@ function Contact(){
                                 </div>
                                 <div>
                                     <h2 className="font-bold">We're Here to Help</h2>
-                                    <p className="text-sm">eQuestions about events or bookings? Send us a message.</p>
+                                    <p className="text-sm">Questions about events or bookings? Send us a message.</p>
                                 </div>
                             </div>
                         </article>
