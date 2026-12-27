@@ -15,7 +15,9 @@ function Feature(){
                 const data = await getEvents()
                 const featuredEvents = data.filter((item) =>
                     item.data.description?.toLowerCase().trim() === "feature"
-                )
+                ).sort((a,b)=>{
+                    return new Date(a.data.date) - new Date(b.data.date)
+                })
                 setEvents(featuredEvents)
             } catch (error) {
                 console.log("Error fetching featured events:", error)

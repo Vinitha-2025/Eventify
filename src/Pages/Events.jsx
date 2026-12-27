@@ -8,6 +8,7 @@ function Events(){
     const[events,setEvents]=useState([])
     const[load,setLoad]=useState(true)
     const[error,setError]=useState("")
+    const[debouncedSearch,setDebounced]=useState("")
 
     useEffect(() => {
       const fetchEvents=async()=>{
@@ -29,6 +30,13 @@ function Events(){
       }
       fetchEvents()
     }, [])
+
+    useEffect(()=>{
+        const timer=setTimeout(()=>{
+            setDebounced(search)
+        },300)
+        return()=>clearTimeout(timer)
+    },[search])
 
     const navigate=useNavigate()
     
@@ -53,7 +61,7 @@ function Events(){
         const searchableText=[event.name, event.category, event.venue, event.price, event.description].join(" ").toLowerCase()
 
         return ((selectedCategory === "All" || selectedCategory === event.category) 
-         && searchableText.includes(search.toLowerCase()))
+         && searchableText.includes(debouncedSearch.trim().toLowerCase()))
     })
 
     return(
@@ -126,7 +134,7 @@ function Events(){
                                         <article className='flex justify-between items-center gap-3 mt-3'>
                                             <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹ {Number(event.price).toLocaleString("en-IN")}</h3>
                                             <button disabled={isEnded} onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
-                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-400 text-white border-gray-400 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
+                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-600 text-white border-gray-800 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
                                                 {isEnded ? "Ended" : "Book Now"}
                                             </button>
                                         </article>
