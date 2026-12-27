@@ -13,7 +13,13 @@ function Events(){
       const fetchEvents=async()=>{
         try{
             const data=await getEvents()
-            setEvents(data)
+
+            const sortedEvents=data.sort((a,b)=>{
+                return new Date(a.data.date) - new Date(b.data.date)
+            })
+
+            setEvents(sortedEvents)
+
         } catch(error){
             console.log("Error fetching events:", error)
             setError(error.message ||"Unable to load events. Please try again.")
@@ -36,6 +42,9 @@ function Events(){
     const handleSearch=(e)=>{
         setSearch(e.target.value)
     }
+
+    const today=new Date()
+    today.setHours(0,0,0,0)
 
     const filteredData=events.filter((item)=>{
         const event = item.data
@@ -98,6 +107,8 @@ function Events(){
                         filteredData.map((item)=>{
                             const event=item.data
                             const image=item.media?.[0]?.url
+                            const eventDate = new Date(`${event.date}T00:00:00`)
+                            const isEnded = !isNaN(eventDate.getTime()) && eventDate < today
                             return(
                                 <motion.section 
                                 initial={{ opacity: 0, y: 40 }}
@@ -114,9 +125,9 @@ function Events(){
                                         <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> {event.date}</p>
                                         <article className='flex justify-between items-center gap-3 mt-3'>
                                             <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>₹ {Number(event.price).toLocaleString("en-IN")}</h3>
-                                            <button onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
-                                            className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>
-                                                Book Now
+                                            <button disabled={isEnded} onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
+                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-400 text-white border-gray-400 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
+                                                {isEnded ? "Ended" : "Book Now"}
                                             </button>
                                         </article>
                                     </div>
