@@ -12,6 +12,9 @@ function Login(){
     const[showPass,setShowPass]=useState(false)
 
     const location = useLocation()
+    const from = location.state?.from
+    const selectedEvent = from?.state?.event
+    const eventName = selectedEvent?.data?.name || selectedEvent?.name
 
     const handlePass=()=>{
         setShowPass(!showPass)
@@ -26,7 +29,18 @@ function Login(){
             setError("")
             await signInWithEmailAndPassword(auth,email.trim(),pass)
             alert("Login Successful!")
-            navigate(location.state?.from?.pathname || "/", {replace:true})
+            if(from?.pathname){
+                navigate({
+                  pathname: from.pathname,
+                  search: from.search,
+                  hash: from.hash
+                }, {
+                  replace: true,
+                  state: from.state
+                 })
+            } else {
+               navigate("/")
+            }
         } catch(error){
             console.log("Login error: ",error)
             if(error.code === "auth/invalid-credential"){
@@ -52,6 +66,13 @@ function Login(){
                 </header>
                 <h2 className="font-bold mt-3 text-xl md:text-2xl">Welcome Back!</h2>
                 <p className="text-sm md:text-base">Sign in continue to Eventify</p>
+
+                {location.state?.from && (
+                    <p className="text-sm text-yellow-300 font-semibold mt-3">
+                        Please login to continue booking
+                        {location.state.eventName && `: ${location.state.eventName}`}
+                    </p>
+                )}
 
                 <form onSubmit={handleSubmit} className="w-full my-3 font-semibold text-sm md:text-base">
 
