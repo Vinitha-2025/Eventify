@@ -2,7 +2,7 @@ function Contact(){
 
     const handleSubmit=(e)=>{
         e.preventDefault()
-        alert("Your message was sent successfully!")
+        alert("Thank you! Your message has been received.")
         e.target.reset()
     }
 
@@ -14,35 +14,15 @@ function Contact(){
                     <section className="w-full md:w-1/2 min-w-0">
                         <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">Contact Us</h1>
                         <p className="mt-2 text-sm md:text-base lg:text-lg">Have questions or need support? We're here to help!</p>
-                        <p className="text-sm md:text-base lg:text-lg">Reach out to us anytime</p>
+                        <p className="text-sm md:text-base lg:text-lg">Send us a message using the contact form.</p>
                         <article className="my-5 text-sm md:text-base lg:text-lg">
                             <div className="bg-violet-600/10 border border-violet-700/90 p-2 flex items-center gap-2 rounded-xl">
                                 <div className="border border-violet-500/20 h-13 w-13 bg-linear-to-br from-purple-700 to-fuchsia-600 flex justify-center items-center rounded-xl">
-                                    <i className="fa-solid fa-envelope text-2xl"></i>
+                                    <i className="fa-solid fa-headset text-2xl"></i>
                                 </div>
                                 <div>
-                                    <h2 className="font-bold">Email Us</h2>
-                                    <p><a href="mailto:eventify@gmail.com">eventify@gmail.com</a></p>
-                                </div>
-                            </div>
-                            
-                            <div className="bg-violet-600/10 border border-violet-700/90 my-3 p-2 flex items-center gap-2 rounded-xl">
-                                <div className="border border-violet-500/20 h-13 w-13 bg-linear-to-br from-purple-700 to-fuchsia-600 flex justify-center items-center rounded-xl">
-                                    <i className="fa-solid fa-phone text-2xl"></i>
-                                </div>
-                                <div>
-                                    <h2 className="font-bold">Call Us</h2>
-                                    <p><a href="tel:+919876543210">+91 9876543210</a></p>
-                                </div>
-                            </div>
-                            
-                            <div className="bg-violet-600/10 border border-violet-700/90 p-2  flex items-center gap-2 rounded-xl">
-                                <div className="border border-violet-500/20 h-13 w-13 bg-linear-to-br from-purple-700 to-fuchsia-600 flex justify-center items-center rounded-xl">
-                                    <i className="fa-solid fa-location-dot text-2xl"></i>
-                                </div>
-                                <div>
-                                    <h2 className="font-bold">Our Location</h2>
-                                    <p>123 South Street, Chennai.</p>
+                                    <h2 className="font-bold">We're Here to Help</h2>
+                                    <p className="text-sm">eQuestions about events or bookings? Send us a message.</p>
                                 </div>
                             </div>
                         </article>

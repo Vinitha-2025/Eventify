@@ -83,7 +83,7 @@ function Feature(){
 
                                 <article className='flex justify-between items-center gap-3 mt-3'>
                                     <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>
-                                        ₹ {Number(event.price).toLocaleString("en-IN")}
+                                        {Number(event.price) === 0 ? "Free" : `₹ ${Number(event.price).toLocaleString("en-IN")}`}
                                     </h3>
                                     <button  onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
                                     className='text-white text-sm md:text-base hover:bg-white hover:text-violet-950 hover:border-2 hover:border-violet-950 border-2 border-violet-800 bg-violet-700 px-4 py-2 cursor-pointer rounded-2xl'>
