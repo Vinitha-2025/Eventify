@@ -15,7 +15,7 @@ function Events(){
         try{
             const data=await getEvents()
 
-            const sortedEvents=data.sort((a,b)=>{
+            const sortedEvents=[...data].sort((a,b)=>{
                 return new Date(a.data.date) - new Date(b.data.date)
             })
 
@@ -31,6 +31,10 @@ function Events(){
       fetchEvents()
     }, [])
 
+    const[search,setSearch]=useState("")
+    const category=["All", "Festival", "Sports", "Entertainment", "Technology", "Art", "Concert"]
+    const[selectedCategory,setSelcted]=useState("All")
+
     useEffect(()=>{
         const timer=setTimeout(()=>{
             setDebounced(search)
@@ -41,9 +45,6 @@ function Events(){
     const navigate=useNavigate()
     
 
-    const[search,setSearch]=useState("")
-    const category=["All", "Festival", "Sports", "Entertainment", "Technology", "Art", "Concert"]
-    const[selectedCategory,setSelcted]=useState("All")
 
     console.log(events)
 
