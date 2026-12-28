@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { getEvents } from '../api/eventApi'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -10,26 +10,32 @@ function Events(){
     const[error,setError]=useState("")
     const[debouncedSearch,setDebounced]=useState("")
 
-    useEffect(() => {
-      const fetchEvents=async()=>{
-        try{
-            const data=await getEvents()
+    const fetchEvents = useCallback(async (retry=false) => {
+     try {
+         setError("")
+    
+         if(retry){
+            setLoad(true)
+          }
+           const data = await getEvents({
+           forceRefresh:retry
+           })
+       const sortedEvents = [...data].sort((a, b) => {
+            return new Date(a.data.date) - new Date(b.data.date)
+        })
 
-            const sortedEvents=[...data].sort((a,b)=>{
-                return new Date(a.data.date) - new Date(b.data.date)
-            })
-
-            setEvents(sortedEvents)
-
-        } catch(error){
-            console.log("Error fetching events:", error)
-            setError(error.message ||"Unable to load events. Please try again.")
-        } finally{
-            setLoad(false)
-        }
+        setEvents(sortedEvents)
+      } catch (error) {
+         console.error("Error fetching events:", error)
+         setError("Unable to load events. Please try again.")
+    } finally {
+         setLoad(false)
       }
-      fetchEvents()
-    }, [])
+    },[])
+    
+    useEffect(() => {
+        fetchEvents()
+    }, [fetchEvents])
 
     const[search,setSearch]=useState("")
     const category=["All", "Festival", "Sports", "Entertainment", "Technology", "Art", "Concert"]
@@ -96,7 +102,7 @@ function Events(){
             <section id='events' className='lg:mx-15 my-8'>
                 <article className='text-center mb-10'>
                     <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>{selectedCategory} Events</h2>
-                    <p className='text-sm md:text-base lg:text-lg mb-5'>Discover our beautiful selection of top-rated venues and events packages that <br className='hidden md:block'/> guarantee exceptional experiences.</p>
+                    <p className='text-sm md:text-base lg:text-lg mb-5'>Explore exciting events and unforgettable experiences, carefully selected for you.</p>
                 </article>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 justify-items-center'>
                     {
@@ -106,9 +112,17 @@ function Events(){
                     }
 
                     {
-                        error && ( <p className="col-span-full text-center py-10 text-red-600">
-                            {error}
-                        </p> )
+                        error && (
+                        <div className="col-span-full text-center py-10">
+                            <p className="text-red-600 mb-3">
+                                {error}
+                            </p>
+                            <button onClick={()=>fetchEvents(true)} disabled={load}
+                                className='bg-violet-700 text-white px-5 py-2 rounded-xl hover:bg-violet-800 disabled:opacity-50'>
+                                    {load ? "Retrying..." : "Try Again"}
+                            </button>
+                        </div>
+                    )
                     }
 
                     {

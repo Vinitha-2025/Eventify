@@ -9,23 +9,26 @@ function Feature(){
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
 
+    
+    const fetchEvents = async () => {
+       try {
+             setError("")
+            setLoading(true)
+              const data = await getEvents()
+            const featuredEvents = data.filter((item) =>
+                  item.data.description?.toLowerCase().trim() === "feature"
+             ).sort((a,b)=>{
+               return new Date(a.data.date) - new Date(b.data.date)
+            })
+              setEvents(featuredEvents)
+         } catch (error) {
+              console.log("Error fetching featured events:", error)
+            setError(error.message || "Unable to load featured events. Please try again.")
+       } finally {
+            setLoading(false)
+       }
+    }
     useEffect(() => {
-        const fetchEvents = async () => {
-            try {
-                const data = await getEvents()
-                const featuredEvents = data.filter((item) =>
-                    item.data.description?.toLowerCase().trim() === "feature"
-                ).sort((a,b)=>{
-                    return new Date(a.data.date) - new Date(b.data.date)
-                })
-                setEvents(featuredEvents)
-            } catch (error) {
-                console.log("Error fetching featured events:", error)
-                setError(error.message || "Unable to load featured events.")
-            } finally {
-                setLoading(false)
-            }
-        }
         fetchEvents()
     }, [])
 
@@ -48,9 +51,13 @@ function Feature(){
                 )}
 
                 {error && (
-                    <p className="col-span-full text-center py-10 text-red-600">
-                        {error}
-                    </p>
+                    <div className="col-span-full text-center py-10">
+                         <p className="text-red-600 mb-3">{error}</p>
+                          <button onClick={fetchEvents} disabled={loading}
+                            className="bg-violet-700 text-white px-5 py-2 rounded-xl hover:bg-violet-800 disabled:opacity-50">
+                            {loading ? "Retrying..." : "Try Again"}
+                         </button>
+                    </div>
                 )}
             
                 {!loading && !error && events.map((item) => {
@@ -152,7 +159,7 @@ function Feature(){
              {/* Button Action */}
             <section className='flex flex-col gap-3 md:gap-8 my-10 md:flex-row text-center md:text-left justify-center items-center bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white p-5 py-10 rounded-2xl'>
                 <article>
-                    <h3 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Don't Miss Out on Amazing Events!</h3>
+                    <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Don't Miss Out on Amazing Events!</h2>
                     <p className='text-base md:text-lg lg:text-xl mb-3'>Explore events and book your tickets today.</p>
                 </article>
                 <motion.button 
