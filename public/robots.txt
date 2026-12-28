@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://eventify-7mjv.vercel.app/sitemap.xml
