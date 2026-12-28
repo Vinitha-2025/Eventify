@@ -1,43 +1,44 @@
-export const submitBooking = async (bookingData) => {
+const requestBookingAPI = async (payload) => {
     const response = await fetch("/api/booking", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-            action: "submitBooking",
-            data: bookingData
-        })
+        body: JSON.stringify(payload)
     });
 
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-        throw new Error(result.message || "Booking submission failed");
+        console.error("Booking API failed:", response.status, result);
+        throw new Error(
+            result.message || `Request failed (${response.status})`
+        );
     }
 
     return result;
 };
 
-export const createPaymentOrder = async ({ recordId, submissionId, amount }) => {
-    const response = await fetch("/api/booking", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            action: "createPaymentOrder",
-            data: { recordId, submissionId, amount }
-        })
+export const submitBooking = async (bookingData) => {
+    return requestBookingAPI({
+        action: "submitBooking",
+        data: bookingData
     });
+};
 
-    const result = await response.json();
-
-    if (!response.ok) {
-        throw new Error(result.message || "Payment order creation failed");
+export const createPaymentOrder = async ({
+    recordId,
+    submissionId,
+    amount
+}) => {
+    if (!recordId || !submissionId || !amount) {
+        throw new Error("Missing payment order details");
     }
 
-    return result;
+    return requestBookingAPI({
+        action: "createPaymentOrder",
+        data: { recordId, submissionId, amount }
+    });
 };
 
 // import { BuildFree } from "buildfree";
