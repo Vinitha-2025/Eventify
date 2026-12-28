@@ -28,6 +28,33 @@ function Booking(){
     const[submitting,setSubmitting]=useState(false)
     const totalAmount=event ? event.price * (Number(ticketCount) || 0) : 0
 
+    const loadRazorpayScript = () => {
+        return new Promise((resolve) => {
+            if (window.Razorpay) {
+                resolve(true)
+                return
+            }
+
+            const existingScript = document.querySelector(
+                  'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+            )
+
+               if (existingScript) {
+                  existingScript.addEventListener("load", () => resolve(!!window.Razorpay), { once: true })
+                   existingScript.addEventListener("error", () => resolve(false), { once: true })
+                return
+            }
+
+            const script = document.createElement("script")
+            script.src = "https://checkout.razorpay.com/v1/checkout.js"
+
+            script.onload = () => resolve(!!window.Razorpay)
+            script.onerror = () => resolve(false)
+
+            document.body.appendChild(script)
+        })
+    }
+
     const handleBooking=async (e)=>{
         e.preventDefault()
 
@@ -53,13 +80,14 @@ function Booking(){
             return
         }
 
-        if(!window.Razorpay){
-            alert("Razorpay Checkout did not load. Please refresh the page.")
-            return
-        }
-
         try{
             setSubmitting(true)
+
+            const isLoaded = await loadRazorpayScript()
+
+            if (!isLoaded) {
+                throw new Error("Unable to load Razorpay. Please try again.")
+            }
 
             const bookingData={
                 customer_name: customerName.trim(),
