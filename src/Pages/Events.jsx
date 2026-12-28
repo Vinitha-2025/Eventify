@@ -95,7 +95,7 @@ function Events(){
             {/* Events */}
             <section id='events' className='lg:mx-15 my-8'>
                 <article className='text-center mb-10'>
-                    <h1 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>{selectedCategory} Events</h1>
+                    <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>{selectedCategory} Events</h2>
                     <p className='text-sm md:text-base lg:text-lg mb-5'>Discover our beautiful selection of top-rated venues and events packages that <br className='hidden md:block'/> guarantee exceptional experiences.</p>
                 </article>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 justify-items-center'>
@@ -131,7 +131,7 @@ function Events(){
                                     <div className='p-2 pl-4'>
                                         <h2 className='font-bold text-base md:text-lg lg:text-xl'>{event.name}</h2>
                                         <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> {event.venue}</p>
-                                        <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> {event.date}</p>
+                                        <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-calendar'></i> {new Date(`${event.date}T00:00:00`).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})}</p>
                                         <article className='flex justify-between items-center gap-3 mt-3'>
                                             <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>{Number(event.price) === 0 ? "Free" : `₹ ${Number(event.price).toLocaleString("en-IN")}`}</h3>
                                             <button disabled={isEnded} onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
@@ -158,7 +158,7 @@ function Events(){
              {/* Button Action */}
             <section className='flex flex-col gap-3 md:gap-8  md:flex-row text-center md:text-left justify-center items-center bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white p-5 py-10 rounded-2xl'>
                 <article>
-                    <h1 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Turn Moments into Memories</h1>
+                    <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Turn Moments into Memories</h2>
                     <p className='text-base md:text-lg lg:text-xl mb-3'>Book your favorite events today and be part of something special.</p>
                 </article>
                 <motion.button 

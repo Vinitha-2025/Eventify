@@ -78,7 +78,7 @@ function Feature(){
                                     <i className='fa-solid fa-location-dot'></i> {event.venue}
                                 </p>
                                 <p className='text-xs md:text-sm lg:text-base text-violet-900'>
-                                    <i className='fa-solid fa-calendar'></i> {event.date}
+                                    <i className='fa-solid fa-calendar'></i>  {new Date(`${event.date}T00:00:00`).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})}
                                 </p>
 
                                 <article className='flex justify-between items-center gap-3 mt-3'>
@@ -106,7 +106,7 @@ function Feature(){
             {/* Why Choose Eventify */}
             <section className='my-30'>
                 <article className='text-center mb-10'>
-                    <h1 className='text-xl md:text-2xl lg:text-3xl text-violet-950 font-bold my-2'>Why Choose Eventify?</h1>
+                    <h2 className='text-xl md:text-2xl lg:text-3xl text-violet-950 font-bold my-2'>Why Choose Eventify?</h2>
                     <p className='text-sm md:text-base lg:text-lg text-violet-600 mb-5'>Your perfect event experience, our priority.</p>
                 </article>
 
@@ -152,7 +152,7 @@ function Feature(){
              {/* Button Action */}
             <section className='flex flex-col gap-3 md:gap-8 my-10 md:flex-row text-center md:text-left justify-center items-center bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white p-5 py-10 rounded-2xl'>
                 <article>
-                    <h1 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Don't Miss Out on Amazing Events!</h1>
+                    <h3 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Don't Miss Out on Amazing Events!</h3>
                     <p className='text-base md:text-lg lg:text-xl mb-3'>Explore events and book your tickets today.</p>
                 </article>
                 <motion.button 

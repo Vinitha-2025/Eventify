@@ -30,7 +30,7 @@ function Contact(){
 
                     {/* Message */}
                     <section className="border w-full md:w-1/2 min-w-0 bg-violet-900/40 backdrop-blur-2xl border-violet-700/90 p-5 rounded-xl">
-                        <h1 className="text-center text-base md:text-lg lg:text-xl mb-2"><i className="fa-solid fa-message"></i> Send a Message</h1>
+                        <h2 className="text-center text-base md:text-lg lg:text-xl mb-2"><i className="fa-solid fa-message"></i> Send a Message</h2>
                         <form onSubmit={handleSubmit} className="w-full ">
                             <input type="text" placeholder="Your Name *" aria-label="Your full name" required autoComplete="name" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                             <input type="email" placeholder="Your Email *" aria-label="Your email address" required autoComplete="email" className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>

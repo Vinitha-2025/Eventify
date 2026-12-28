@@ -25,7 +25,7 @@ function Navbar(){
         <div className='px-5 py-3 z-50 sticky top-0 bg-white'>
             <div className='flex relative justify-between items-center gap-3'>
             <header className="shrink-0">
-                <h1 className='whitespace-nowrap font-bold text-violet-900 text-xl md:text-2xl lg:text-3xl'><span className='rounded-md bg-violet-700  text-white px-1'>🎉</span> Eventify</h1>
+                <p className='whitespace-nowrap font-bold text-violet-900 text-xl md:text-2xl lg:text-3xl'><span className='rounded-md bg-violet-700  text-white px-1'>🎉</span> Eventify</p>
             </header>
 
             {/* Desktop Menu */}
@@ -100,7 +100,7 @@ function Navbar(){
                             <Link onClick={handleMenu} to='/myorder' className='text-violet-500 hover:text-violet-900 font-semibold'>My Orders</Link>
                         )
                       }{
-                        user && (
+                        !user && (
                             <Link onClick={handleMenu} to='/signup' className='text-violet-500 hover:text-violet-900 font-semibold'>Signup</Link>
                         )
                       }

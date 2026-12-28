@@ -98,7 +98,7 @@ function Home(){
             {/* Event Categories */}
             <section className='m-5 md:mx-10 lg:mx-15'>
                 <div className='text-center my-10'>
-                    <h1 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Event Categories</h1>
+                    <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Event Categories</h2>
                     <p className='text-sm md:text-base lg:text-lg mb-5'>Whatever the occasion, we have the perfect events and experiences to make your event extraordinary.</p>
                 </div>
                 <motion.section 
@@ -181,11 +181,11 @@ function Home(){
                 </motion.section>
             </section>
 
-            {/* Feature Events */}
+            {/* Featured Events */}
             <section className='m-5 md:mx-10 lg:mx-15 my-15'>
                 <article className='text-center mb-10'>
-                    <h1 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Featured Events</h1>
-                    <p className='text-sm md:text-base lg:text-lg mb-5'>Discover our beautiful selection of top-rated venues and events packages that <br className='hidden md:block'/> guarantee exceptional experiences.</p>
+                    <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold my-2'>Featured Events</h2>
+                    <p className='text-sm md:text-base lg:text-lg mb-5'>Explore exciting events and unforgettable experiences, carefully selected for you.</p>
                 </article>
                 <motion.div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5'>
                 
@@ -242,7 +242,7 @@ function Home(){
                                     <i className='fa-solid fa-location-dot'></i> {event.venue}
                                 </p>
                                 <p className='text-xs md:text-sm lg:text-base text-violet-900'>
-                                    <i className='fa-solid fa-calendar'></i> {event.date}
+                                    <i className='fa-solid fa-calendar'></i>  {new Date(`${event.date}T00:00:00`).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})}
                                 </p>
 
                                 <article className='flex justify-between items-center gap-3 mt-3'>
@@ -276,7 +276,7 @@ function Home(){
             {/* Book your event */}
             <section className='bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white mx-5 p-3 rounded-2xl'>
                 <article className='p-5 text-center'>
-                    <h1 className='text-xl md:text-3xl lg:text-4xl font-semibold my-2'>Your Next Great Experience Starts Here!</h1>
+                    <h2 className='text-xl md:text-3xl lg:text-4xl font-semibold my-2'>Your Next Great Experience Starts Here!</h2>
                     <p className='text-base md:text-xl lg:text-2xl mb-3'>Discover exciting events and book your tickets with ease.</p>
                     <button onClick={()=>{navigate('/events')}}
                      className= 'mt-5 border border-violet-600 hover:border-violet-950 rounded-full px-3 py-2 lg:py-4 md:px-5 text-base md:text-lg lg:text-xl hover:bg-violet-500 hover:text-violet-950 font-semibold bg-violet-950 text-white hover:shadow-2xl'>Explore Events</button>
@@ -285,7 +285,7 @@ function Home(){
 
             {/* Organization */}
             <article className='p-12 text-center'>
-                <h1 className='text-xl md:text-2xl lg:text-3xl font-semibold mb-5 my-5'>Events created by thousands of organizations around the globe</h1>
+                <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold mb-5 my-5'>Events created by thousands of organizations around the globe</h2>
                 <article className='flex justify-around items-center flex-wrap'>
                     <motion.img initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} 
                     className='md:w-24 w-15 object-contain' src={eds} alt="Organization image" />
@@ -304,7 +304,7 @@ function Home(){
             <section className='bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white p-3'>
                 <div className='m-5 md:mx-10 lg:mx-15'>
                     <article className='text-center my-10'>
-                        <h1 className='text-xl md:text-2xl lg:text-3xl text-white font-semibold my-2'>What Our Clients Say</h1>
+                        <h2 className='text-xl md:text-2xl lg:text-3xl text-white font-semibold my-2'>What Our Clients Say</h2>
                         <p className='text-sm md:text-base lg:text-lg mb-5'>Real experiences from people who make every event unforgettable.</p>
                     </article>
 

@@ -65,7 +65,7 @@ function Login(){
                   <h1 className='font-bold text-white text-xl md:text-2xl lg:text-3xl'><span className='text-base md:text-xl lg:text-2xl'>🎉</span> Eventify</h1>
                 </header>
                 <h2 className="font-bold mt-3 text-xl md:text-2xl">Welcome Back!</h2>
-                <p className="text-sm md:text-base">Sign in continue to Eventify</p>
+                <p className="text-sm md:text-base">Sign in to continue to Eventify</p>
 
                 {location.state?.from && (
                     <p className="text-sm text-yellow-300 font-semibold mt-3">
