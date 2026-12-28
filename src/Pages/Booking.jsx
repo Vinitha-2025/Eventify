@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom"
 import {submitBooking, createPaymentOrder} from "../api/bookingApi"
 import { auth } from "../firebase"
 
+let razorpayScriptPromise = null
+
 function Booking(){
 
     const location=useLocation()
@@ -29,30 +31,65 @@ function Booking(){
     const totalAmount=event ? event.price * (Number(ticketCount) || 0) : 0
 
     const loadRazorpayScript = () => {
-        return new Promise((resolve) => {
-            if (window.Razorpay) {
-                resolve(true)
-                return
-            }
+        if (window.Razorpay) {
+            return Promise.resolve(true)
+        }
 
-            const existingScript = document.querySelector(
-                  'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+        if (razorpayScriptPromise) {
+            return razorpayScriptPromise
+        }
+
+        razorpayScriptPromise = new Promise((resolve) => {
+
+            let script = document.querySelector(
+                'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
             )
 
-               if (existingScript) {
-                  existingScript.addEventListener("load", () => resolve(!!window.Razorpay), { once: true })
-                   existingScript.addEventListener("error", () => resolve(false), { once: true })
+            if (script?.dataset.loaded === "true") {
+                const loaded = !!window.Razorpay
+
+                if(!loaded){
+                    script.remove()
+                    razorpayScriptPromise=null
+                }
+                resolve(loaded)
                 return
             }
 
-            const script = document.createElement("script")
-            script.src = "https://checkout.razorpay.com/v1/checkout.js"
+            const handleLoad = () => {
+                const loaded = !!window.Razorpay
 
-            script.onload = () => resolve(!!window.Razorpay)
-            script.onerror = () => resolve(false)
+                if (loaded) {
+                    script.dataset.loaded = "true"
+                } else{
+                    script.remove()
+                    razorpayScriptPromise = null
+                }
 
-            document.body.appendChild(script)
+                resolve(loaded)
+            }
+
+            const handleError = () => {
+                script.remove()
+                razorpayScriptPromise = null
+                resolve(false)
+            }
+
+            if (!script) {
+                script = document.createElement("script")
+                script.src = "https://checkout.razorpay.com/v1/checkout.js"
+                script.async = true
+            }
+
+            script.addEventListener("load", handleLoad, { once: true })
+            script.addEventListener("error", handleError, { once: true })
+
+            if (!script.isConnected) {
+                document.body.appendChild(script)
+            }
         })
+
+        return razorpayScriptPromise
     }
 
     const handleBooking=async (e)=>{
