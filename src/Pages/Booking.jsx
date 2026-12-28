@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import {submitBooking, createPaymentOrder} from "../api/bookingApi"
 import { auth } from "../firebase"
@@ -8,7 +8,18 @@ function Booking(){
     const location=useLocation()
     const navigate=useNavigate()
 
-    const {event, image, recordId}=location.state || {}
+    const[bookingInfo,setBookingInfo]=useState(()=>{
+        const saved=sessionStorage.getItem("eventifyBooking")
+        return location.state || (saved ? JSON.parse(saved) : {})
+    })
+
+    const {event, image, recordId}=bookingInfo
+
+    useEffect(()=>{
+        if(location.state?.event){
+            sessionStorage.setItem("eventify", JSON.stringify(location.state))
+        }
+    },[location.state])
 
     const[customerName,setCustomerName]=useState("")
     const[customerEmail,setCustomerEmail]=useState("")
@@ -95,7 +106,7 @@ function Booking(){
                             JSON.stringify([newOrder, ...oldOrders])
                         )
                     }
-
+                    sessionStorage.removeItem("eventify")
                     console.log("MY NEW BOOKING HANDLER", response)
                     navigate('/bookingsuccess',{
                         state:{event:event, image:image, ticketCount: quantity, totalAmount: totalAmount, paymentId:response.razorpay_payment_id}
