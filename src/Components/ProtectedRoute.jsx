@@ -5,9 +5,9 @@ import { useAuth } from "../context/AuthContext"
 function ProtectedRoute({children}){
 
     const location = useLocation()
-    const {user,loading} = useAuth()
+    const {user,load} = useAuth()
 
-    if(loading){
+    if(load){
         return <p className="text-center mt-10">Loading...</p>
     }
 

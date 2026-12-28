@@ -9,7 +9,7 @@ function Booking(){
     const navigate=useNavigate()
 
     const[bookingInfo,setBookingInfo]=useState(()=>{
-        const saved=sessionStorage.getItem("eventifyBooking")
+        const saved=sessionStorage.getItem("eventify")
         return location.state || (saved ? JSON.parse(saved) : {})
     })
 
@@ -18,6 +18,7 @@ function Booking(){
     useEffect(()=>{
         if(location.state?.event){
             sessionStorage.setItem("eventify", JSON.stringify(location.state))
+            setBookingInfo(location.state)
         }
     },[location.state])
 
