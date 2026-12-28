@@ -1,16 +1,16 @@
-import Banner from '../assets/banner.png'
-import MobileBanner from '../assets/mobilebanner.png'
-import eds from '../assets/eds.png'
-import allison from '../assets/allison.png'
-import covey from '../assets/covey.png'
-import love from '../assets/love.png'
-import paramount from '../assets/paramount.png'
-import Technology from '../assets/Technology.png'
-import Concert from '../assets/Concert.png'
-import Arts from '../assets/Arts.png'
-import Entertainment from '../assets/Entertainment.png'
-import Sports from '../assets/Sports.png'
-import Festival from '../assets/Festival.png'
+import Banner from '../assets/banner.webp'
+import MobileBanner from '../assets/mobilebanner.webp'
+import eds from '../assets/eds.webp'
+import allison from '../assets/allison.webp'
+import covey from '../assets/covey.webp'
+import love from '../assets/love.webp'
+import paramount from '../assets/paramount.webp'
+import Technology from '../assets/Technology.webp'
+import Concert from '../assets/Concert.webp'
+import Arts from '../assets/Arts.webp'
+import Entertainment from '../assets/Entertainment.webp'
+import Sports from '../assets/Sports.webp'
+import Festival from '../assets/Festival.webp'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState, useCallback } from 'react'
 import { getEvents } from '../api/eventApi'
@@ -70,8 +70,8 @@ function Home(){
         <div>
             {/* Hero Section */}
             <section className='relative w-full'>
-                <img className='block md:hidden w-full h-125 object-cover' src={MobileBanner} alt="Mobile Banner Image" />
-                <img className='hidden md:block w-full h-auto' src={Banner} alt="Banner Image"/>
+                <img className='block md:hidden w-full h-125 object-cover' fetchPriority="high" decoding="async" src={MobileBanner} alt="Mobile Banner Image" />
+                <img className='hidden md:block w-full h-auto' src={Banner} fetchPriority="high" decoding="async" alt="Banner Image"/>
                 <section className='absolute top-16 md:top-10 lg:top-19 left-0 w-full md:w-auto md:left-15 lg:left-35 text-white'>
                     <motion.h1 
                     initial={{ opacity: 0, y: 30 }}
@@ -112,7 +112,7 @@ function Home(){
                     variants={cardVariants}
                     whileHover={{ scale: 1.03, y: -5 }}
                     className='relative rounded-4xl overflow-hidden'>
-                        <img src={Arts} alt="Arts Image" className='w-full h-70 md:h-60 object-cover' />
+                        <img src={Arts} alt="Arts Image" loading="lazy" decoding="async" className='w-full h-70 md:h-60 object-cover' />
                         <div className='w-full absolute left-0 bottom-0 bg-linear-to-br from-violet-950 via-purple-900/80 to-transparent text-white p-3 md:p-2 lg:p-3'>
                             <h2 className='text-sm md:text-base lg:text-lg font-bold '>Arts</h2>
                             <p className='text-xs md:text-sm lg:text-base'>Explore creativity, talent and artistic expressions.</p>
@@ -124,7 +124,7 @@ function Home(){
                     variants={cardVariants}
                     whileHover={{ scale: 1.03, y: -5 }}
                     className='relative rounded-4xl overflow-hidden'>
-                        <img src={Concert} alt="Concert Image" className='w-full h-70 md:h-60 object-cover' />
+                        <img src={Concert} alt="Concert Image" loading="lazy" decoding="async" className='w-full h-70 md:h-60 object-cover' />
                         <div className='w-full absolute left-0 bottom-0 bg-linear-to-br from-violet-950 via-purple-900/80 to-transparent text-white p-3 md:p-2 lg:p-3'>
                             <h2 className='text-sm md:text-base lg:text-lg font-bold '>Concerts</h2>
                             <p className='text-xs md:text-sm lg:text-base'>Feel the music, energy and magic of live performances.</p>
@@ -136,7 +136,7 @@ function Home(){
                     variants={cardVariants}
                     whileHover={{ scale: 1.03, y: -5 }}
                     className='relative rounded-4xl overflow-hidden'>
-                        <img src={Sports} alt="Sports Image" className='w-full h-70 md:h-60 object-cover' />
+                        <img src={Sports} alt="Sports Image" loading="lazy" decoding="async" className='w-full h-70 md:h-60 object-cover' />
                         <div className='w-full absolute left-0 bottom-0 bg-linear-to-br from-violet-950 via-purple-900/80 to-transparent text-white p-3 md:p-2 lg:p-3'>
                             <h2 className='text-sm md:text-base lg:text-lg font-bold '>Sports</h2>
                             <p className='text-xs md:text-sm lg:text-base'>Experience thrilling games, action and excitement.</p>
@@ -148,7 +148,7 @@ function Home(){
                     variants={cardVariants}
                     whileHover={{ scale: 1.03, y: -5 }}
                     className='relative rounded-4xl overflow-hidden'>
-                        <img src={Entertainment} alt="Entertainment Image" className='w-full h-70 md:h-60 object-cover' />
+                        <img src={Entertainment} alt="Entertainment Image" loading="lazy" decoding="async" className='w-full h-70 md:h-60 object-cover' />
                         <div className='w-full absolute left-0 bottom-0 bg-linear-to-br from-violet-950 via-purple-900/80 to-transparent text-white p-3 md:p-2 lg:p-3'>
                             <h2 className='text-sm md:text-base lg:text-lg font-bold '>Entertainment</h2>
                             <p className='text-xs md:text-sm lg:text-base'>Enjoy unforgettable shows, fun and exciting experiences.</p>
@@ -160,7 +160,7 @@ function Home(){
                     variants={cardVariants}
                     whileHover={{ scale: 1.03, y: -5 }}
                     className='relative rounded-4xl overflow-hidden'>
-                        <img src={Technology} alt="Technology Image" className='w-full h-70 md:h-60 object-cover' />
+                        <img src={Technology} alt="Technology Image" loading="lazy" decoding="async" className='w-full h-70 md:h-60 object-cover' />
                         <div className='w-full absolute left-0 bottom-0 bg-linear-to-br from-violet-950 via-purple-900/80 to-transparent text-white p-3 md:p-2 lg:p-3'>
                             <h2 className='text-sm md:text-base lg:text-lg font-bold '>Technology</h2>
                             <p className='text-xs md:text-sm lg:text-base'>Discover innovations, ideas and future technologies.</p>
@@ -172,7 +172,7 @@ function Home(){
                     variants={cardVariants}
                     whileHover={{ scale: 1.03, y: -5 }}
                     className='relative rounded-4xl overflow-hidden'>
-                        <img src={Festival} alt="Festival Image" className='w-full h-70 md:h-60 object-cover' />
+                        <img src={Festival} alt="Festival Image" loading="lazy" decoding="async" className='w-full h-70 md:h-60 object-cover' />
                         <div className='w-full absolute left-0 pl-3 bottom-0 bg-linear-to-br from-violet-950 via-purple-900/80 to-transparent text-white p-1 md:p-2 lg:p-3'>
                             <h2 className='text-sm md:text-base lg:text-lg font-bold '>Festivals</h2>
                             <p className='text-xs md:text-sm lg:text-base'>Celebrate culture, food and fun.</p>
@@ -235,7 +235,7 @@ function Home(){
                         transition={{duration: 0.5, delay: index * 0.15, ease: "easeOut"}}
                         key={item.recordId}
                             className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden hover:-translate-y-2 transition-transform duration-300'>
-                        <img src={image} alt={event.name} className='w-full h-70 object-cover rounded-t-xl'/>
+                        <img src={image} alt={event.name} loading="lazy" decoding="async" className='w-full h-70 object-cover rounded-t-xl'/>
                             <div className='p-2 pl-4'>
                                 <h2 className='font-bold text-base md:text-lg lg:text-xl'>{event.name}</h2>
                                 <p className='text-xs md:text-sm lg:text-base text-violet-900'>

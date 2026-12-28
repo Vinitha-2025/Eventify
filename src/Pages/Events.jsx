@@ -141,7 +141,7 @@ function Events(){
                                 viewport={{ once: true, amount: 0.2 }}
                                 transition={{ duration: 0.6, ease: "easeInOut" }}
                                 key={item.recordId} className={`rounded-xl bg-violet-200 hover:cursor-pointer h-fit w-full max-w-md overflow-hidden ${filteredData.length === 1 ? 'col-span-full mx-auto' : ''}`}>
-                                    <img src={image} alt={event.name} className='w-full h-70 object-cover rounded-t-xl'/>
+                                    <img src={image} loading="lazy" decoding="async" alt={event.name} className='w-full h-70 object-cover rounded-t-xl'/>
                                     <div className='p-2 pl-4'>
                                         <h2 className='font-bold text-base md:text-lg lg:text-xl'>{event.name}</h2>
                                         <p className='text-xs md:text-sm lg:text-base text-violet-900'><i className='fa-solid fa-location-dot'></i> {event.venue}</p>
@@ -149,7 +149,7 @@ function Events(){
                                         <article className='flex justify-between items-center gap-3 mt-3'>
                                             <h3 className='font-bold text-lg md:text-xl lg:text-2xl'>{Number(event.price) === 0 ? "Free" : `₹ ${Number(event.price).toLocaleString("en-IN")}`}</h3>
                                             <button disabled={isEnded} onClick={()=>{navigate('/booking',{state:{event:event, image:image, recordId:item.recordId}})}}
-                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-500 text-white border-gray-600 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
+                                            className={`text-sm md:text-base border-2 px-4 py-2 rounded-2xl ${ isEnded ? "bg-gray-300 text-white border-gray-400 cursor-not-allowed" : "text-white hover:bg-white hover:text-violet-950 hover:border-violet-950 border-violet-800 bg-violet-700 cursor-pointer"}`}>
                                                 {isEnded ? "Ended" : "Book Now"}
                                             </button>
                                         </article>

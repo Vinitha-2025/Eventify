@@ -74,7 +74,7 @@ function Feature(){
                         key={item.recordId}
                             className='rounded-xl bg-violet-200 h-fit w-full overflow-hidden'>
                         <motion.div className="overflow-hidden">
-                            <motion.img src={image} alt={event.name} 
+                            <motion.img src={image} alt={event.name}  loading="lazy" decoding="async" 
                         whileHover={{ scale: 1.08 }}
                         transition={{ duration: 0.4 }}
                         className='w-full h-70 object-cover rounded-t-xl'/>
