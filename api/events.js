@@ -6,8 +6,8 @@ export default async function handler(req, res) {
     }
 
     try {
-        console.log("BuildFree server key:", process.env.BUILDFREE_API_KEY ? "Loaded" : "Missing")
         const apiKey=process.env.BUILDFREE_API_KEY
+
         if(!apiKey){
             return res.status(500).json({
                 message:"Server configuration error."
@@ -23,16 +23,42 @@ export default async function handler(req, res) {
             }
         )
 
-        const result = await response.json()
-
         if (!response.ok) {
-            return res.status(response.status).json(result)
+            console.error("BuildFree request failed:", response.status)
+            return res.status(response.status >= 500 ? 502 : response.status).json({
+                message:"Unable to fetch events. Please try again."
+            })
         }
 
-        return res.status(200).json(result)
+        const result = await response.json()
+
+        const events = Array.isArray(result.data) ? result.data : []
+
+        const filteredEvents = events.map(event => ({
+            recordId: event.recordId,
+
+            data: {
+                name: event.data?.name,
+                venue: event.data?.venue,
+                date: event.data?.date,
+                price: event.data?.price,
+                category: event.data?.category,
+                total_tickets: event.data?.total_tickets,
+                available_tickets: event.data?.available_tickets,
+                description: event.data?.description
+            },
+
+            media: (event.media || []).map(item => ({
+                url: item.url
+            }))
+        }))
+
+        return res.status(200).json({
+            data: filteredEvents
+        })
 
     } catch (error) {
-        console.error("Error fetching events:", error)
+        console.error("Error fetching events:", error.message)
         return res.status(500).json({
             message: "Failed to fetch events. Please try again."
         })
