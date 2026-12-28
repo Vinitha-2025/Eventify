@@ -76,7 +76,7 @@ function Events(){
             <section className="flex flex-col lg:flex-row justify-center items-center gap-3">
                 <article className="text-violet-700 md:flex border w-[90%] lg:w-[40%] border-violet-200 p-2 rounded-2xl flex gap-3 items-center justify-center">
                     <i className="fa-solid fa-search"></i>
-                    <input type="text" value={search} onChange={handleSearch} placeholder="Search events" className="w-[90%] outline-0" />
+                    <input type="text" value={search} onChange={handleSearch} placeholder="Search events" aria-label="Search events by name, category, or venue" className="w-[90%] outline-0" />
                 </article>
                 
                 <article className="my-5 flex gap-3 flex-wrap justify-center">

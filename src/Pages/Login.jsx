@@ -79,14 +79,14 @@ function Login(){
                     {/* Email */}
                     <div className="my-4">
                         <label className="block text-left mb-1" htmlFor="email"><i className="fa-solid fa-envelope"></i> Email Address</label>
-                        <input type="email" value={email} onChange={(e)=>{setEmail(e.target.value)}} required placeholder="Enter your email" id="email" className="border-2 w-full p-3  border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
+                        <input type="email" value={email} onChange={(e)=>{setEmail(e.target.value)}} required autoComplete="email" placeholder="Enter your email" id="email" className="border-2 w-full p-3  border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                     </div>
 
                     {/* Password */}
                     <div className="my-2">
                         <label className="text-left block mb-1" htmlFor="pass"><i className="fa-solid fa-lock"></i> Password</label>
                         <div className="relative">
-                            <input value={pass} onChange={(e)=>{setPass(e.target.value)}} type={showPass ? "text" : "password" } required id="pass" placeholder="Enter your password" className="border-violet-300/50 outline-0 rounded-lg bg-violet-950/30  border-2 w-full p-3 " />
+                            <input value={pass} onChange={(e)=>{setPass(e.target.value)}} type={showPass ? "text" : "password" } required autoComplete="current-password" id="pass" placeholder="Enter your password" className="border-violet-300/50 outline-0 rounded-lg bg-violet-950/30  border-2 w-full p-3 " />
                             <i onClick={handlePass} className={`absolute cursor-pointer top-4.5 right-3 fa-solid ${showPass ? "fa-eye" : "fa-eye-slash"}`}></i>
                         </div>
                     </div>
