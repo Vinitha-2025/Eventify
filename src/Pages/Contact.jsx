@@ -16,7 +16,7 @@ function Contact(){
                         <p className="mt-2 text-sm md:text-base lg:text-lg">Have questions or need support? We're here to help!</p>
                         <p className="text-sm md:text-base lg:text-lg">Send us a message using the contact form.</p>
                         <article className="my-5 text-sm md:text-base lg:text-lg">
-                            <div className="bg-violet-600/10 border border-violet-700/90 p-2 flex items-center gap-2 rounded-xl">
+                            <div className="bg-violet-600/10 b border-violet-700/90 p-2 flex items-center gap-2 rounded-xl">
                                 <div className="border border-violet-500/20 h-13 w-13 bg-linear-to-br from-purple-700 to-fuchsia-600 flex justify-center items-center rounded-xl">
                                     <i className="fa-solid fa-headset text-2xl"></i>
                                 </div>

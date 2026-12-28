@@ -42,7 +42,7 @@ function Navbar(){
                         user ? (
                             <div className="flex items-center gap-3">
                                 <span className='text-violet-900 font-semibold max-w-28 truncate'>Hi, {user.displayName || user.email}</span>
-                                <Link to="/myorder" className="text-violet-900 font-semibold hover:text-violet-600"> My Orders </Link>
+                                <Link to="/myorder" className="text-violet-900 font-semibold hover:text-violet-600"> My Bookings </Link>
                                 <button onClick={handleLogout} className='border-violet-800 border-2 px-4 rounded-full py-1 text-violet-800 hover:bg-violet-800 hover:text-white transition-colors'>
                                     Logout
                                 </button>
@@ -97,7 +97,7 @@ function Navbar(){
                       <Link onClick={handleMenu} className='text-violet-500 hover:text-violet-900 font-semibold hover:cursor-pointer' to="/contact">Contact</Link>
                       {
                         user && (
-                            <Link onClick={handleMenu} to='/myorder' className='text-violet-500 hover:text-violet-900 font-semibold'>My Orders</Link>
+                            <Link onClick={handleMenu} to='/myorder' className='text-violet-500 hover:text-violet-900 font-semibold'>My Bookings</Link>
                         )
                       }{
                         !user && (

@@ -50,7 +50,7 @@ function MyOrder(){
     return(
         <div className="min-h-screen px-5 py-10 bg-linear-to-br from-violet-950 via-purple-900 to-indigo-950 text-white">
             <article className='text-center'>
-                <h1 className='text-2xl md:text-3xl lg:text-4xl font-bold my-2'>My Orders</h1>
+                <h1 className='text-2xl md:text-3xl lg:text-4xl font-bold my-2'>My Bookings</h1>
                 <h2 className='text-xl md:text-2xl lg:text-3xl font-semibold'>Welcome back, {user?.displayName || "Guest"}! 👋</h2>
                 <p className='text-sm md:text-base lg:text-lg pb-5'>Manage your event bookings in one place.</p>
             </article>
