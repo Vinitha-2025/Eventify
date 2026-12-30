@@ -32,8 +32,8 @@ function Contact(){
                     <section className="border w-full md:w-1/2 min-w-0 bg-violet-900/40 backdrop-blur-2xl border-violet-700/90 p-5 rounded-xl">
                         <h2 className="text-center text-base md:text-lg lg:text-xl mb-2"><i className="fa-solid fa-message"></i> Send a Message</h2>
                         <form onSubmit={handleSubmit} className="w-full ">
-                            <input type="text" name="name" placeholder="Your Name *" aria-label="Your full name" required autoComplete="name" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
-                            <input type="email" name="email" placeholder="Your Email *" aria-label="Your email address" required autoComplete="email" className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
+                            <input type="text" name="name" id="contact-name" placeholder="Your Name *" aria-label="Your full name" required autoComplete="name" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
+                            <input type="email" name="email" id="contact-email" placeholder="Your Email *" aria-label="Your email address" required autoComplete="email" className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                             <input type="text" placeholder="Subject" aria-label="Message subject" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                             <textarea name="msg" placeholder="Your Message *" id="msg" aria-label="Your message" required className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "></textarea>
                             <button type="submit" className='w-full border border-violet-600 rounded-full px-3  bg-linear-to-br from-purple-700 to-fuchsia-600 hover:from-fuchsia-600 hover:cursor-pointer hover:to-purple-700 text-white hover:text-white hover:shadow-2xl py-2'>
