@@ -1,8 +1,28 @@
+import emailjs from '@emailjs/browser'
+
 function Contact(){
 
     const handleSubmit=(e)=>{
         e.preventDefault()
-        alert("Thank you! Your message has been received.")
+        const form = e.target
+        
+        try {
+            await emailjs.sendForm(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                form,
+                import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+            )
+
+            alert("Thank you! Your message has been sent successfully.")
+            form.reset()
+
+        } catch (error) {
+            console.error("Email sending failed:", error)
+            alert("Unable to send your message. Please try again.")
+        }
+    }
+        
         e.target.reset()
     }
 
@@ -15,7 +35,7 @@ function Contact(){
                         <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">Contact Us</h1>
                         <p className="mt-2 text-sm md:text-base lg:text-lg">Have questions or need support? We're here to help!</p>
                         <p className="text-sm md:text-base lg:text-lg">Send us a message using the contact form.</p>
-                        <article className="my-5 text-sm md:text-base lg:text-lg">
+                        <article className="my-5 flex flex-col gap-3 text-sm md:text-base lg:text-lg">
                             <div className="bg-violet-600/10 b border-violet-700/90 p-2 flex items-center gap-2 rounded-xl">
                                 <div className="border border-violet-500/20 h-13 w-13 bg-linear-to-br from-purple-700 to-fuchsia-600 flex justify-center items-center rounded-xl">
                                     <i className="fa-solid fa-headset text-2xl"></i>
@@ -23,6 +43,16 @@ function Contact(){
                                 <div>
                                     <h2 className="font-bold">We're Here to Help</h2>
                                     <p className="text-sm">Questions about events or bookings? Send us a message.</p>
+                                </div>
+                            </div>
+                            
+                            <div className="bg-violet-600/10 b border-violet-700/90 p-2 flex items-center gap-2 rounded-xl">
+                                <div className="border border-violet-500/20 h-13 w-13 bg-linear-to-br from-purple-700 to-fuchsia-600 flex justify-center items-center rounded-xl">
+                                    <i className="fa-solid fa-envelope text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h2 className="font-bold">Email Support</h2>
+                                    <a href="mailto:eventifyhelpcenter@gmail.com" className="text-sm text-violet-200 hover:text-white transition-colors">eventifyhelpcenter@gmail.com</a>
                                 </div>
                             </div>
                         </article>
@@ -34,8 +64,8 @@ function Contact(){
                         <form onSubmit={handleSubmit} className="w-full ">
                             <input type="text" name="name" id="contact-name" placeholder="Your Name *" aria-label="Your full name" required autoComplete="name" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                             <input type="email" name="email" id="contact-email" placeholder="Your Email *" aria-label="Your email address" required autoComplete="email" className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
-                            <input type="text" placeholder="Subject" aria-label="Message subject" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
-                            <textarea name="msg" placeholder="Your Message *" id="msg" aria-label="Your message" required className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "></textarea>
+                            <input type="text" name="subject" placeholder="Subject" aria-label="Message subject" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
+                            <textarea name="message" placeholder="Your Message *" id="msg" aria-label="Your message" required className="border-2 w-full p-3 my-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "></textarea>
                             <button type="submit" className='w-full border border-violet-600 rounded-full px-3  bg-linear-to-br from-purple-700 to-fuchsia-600 hover:from-fuchsia-600 hover:cursor-pointer hover:to-purple-700 text-white hover:text-white hover:shadow-2xl py-2'>
                                 <i className="fa-solid fa-paper-plane"></i> Send Message
                             </button>
