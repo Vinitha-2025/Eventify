@@ -2,7 +2,7 @@ import emailjs from '@emailjs/browser'
 
 function Contact(){
 
-    const handleSubmit=(e)=>{
+    const handleSubmit=async(e)=>{
         e.preventDefault()
         const form = e.target
         
@@ -21,9 +21,6 @@ function Contact(){
             console.error("Email sending failed:", error)
             alert("Unable to send your message. Please try again.")
         }
-    }
-        
-        e.target.reset()
     }
 
     return(
