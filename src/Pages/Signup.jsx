@@ -87,20 +87,20 @@ function Signup(){
                     {/* Name */}
                     <div className="my-4">
                         <label className="block text-left mb-1" htmlFor="name"><i className="fa-solid fa-user"></i> Full Name</label>
-                        <input type="text" onChange={(e)=>{setName(e.target.value)}} required autoComplete="name" placeholder="Enter your name" value={name} id="name" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
+                        <input type="text" name="name" onChange={(e)=>{setName(e.target.value)}} required autoComplete="name" placeholder="Enter your name" value={name} id="name" className="border-2 w-full p-3 border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                     </div>
 
                     {/* Email */}
                     <div className="my-4">
                         <label className="block text-left mb-1" htmlFor="email"><i className="fa-solid fa-envelope"></i> Email Address</label>
-                        <input type="email" onChange={(e)=>{setEmail(e.target.value)}} required autoComplete="email" placeholder="Enter your email" value={email} id="email" className="border-2 w-full p-3  border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
+                        <input type="email" name="email" onChange={(e)=>{setEmail(e.target.value)}} required autoComplete="email" placeholder="Enter your email" value={email} id="email" className="border-2 w-full p-3  border-violet-300/50 outline-0 rounded-lg bg-violet-950/30 "/>
                     </div>
 
                     {/* Password */}
                     <div className="my-2">
                         <label className="text-left block mb-1" htmlFor="pass"><i className="fa-solid fa-lock"></i> Password</label>
                         <div className="relative">
-                            <input type={showPass ? "text" : "password" } onChange={(e)=>{handlePass(e)}} value={pass} minLength={6} id="pass" autoComplete="new-password" placeholder="Enter your password" required className="border-violet-300/50 outline-0 rounded-lg bg-violet-950/30  border-2 w-full p-3 " />
+                            <input type={showPass ? "text" : "password" } name="password" onChange={(e)=>{handlePass(e)}} value={pass} minLength={6} id="pass" autoComplete="new-password" placeholder="Enter your password" required className="border-violet-300/50 outline-0 rounded-lg bg-violet-950/30  border-2 w-full p-3 " />
                             <i onClick={handlePassword} className={`absolute cursor-pointer top-4.5 right-3 fa-solid ${showPass ? "fa-eye" : "fa-eye-slash"}`}></i>
                         </div>
                     </div>
@@ -112,7 +112,7 @@ function Signup(){
                     <div className="my-2">
                         <label className="text-left block mb-1" htmlFor="confirmpass"><i className="fa-solid fa-lock"></i> Confirm Password</label>
                         <div className="relative">
-                            <input type={showConfirm ? "text" : "password" } onChange={(e)=>{handleConfirm(e)}} minLength={6} value={confirm} id="confirmpass" autoComplete="new-password" placeholder="Enter your confirm password" required className="border-violet-300/50 outline-0 rounded-lg bg-violet-950/30  border-2 w-full p-3 " />
+                            <input type={showConfirm ? "text" : "password" } name="confirmPassword" onChange={(e)=>{handleConfirm(e)}} minLength={6} value={confirm} id="confirmpass" autoComplete="new-password" placeholder="Enter your confirm password" required className="border-violet-300/50 outline-0 rounded-lg bg-violet-950/30  border-2 w-full p-3 " />
                             <i onClick={handleConfirmPassword} className={`absolute cursor-pointer top-4.5 right-3 fa-solid ${showConfirm ? "fa-eye" : "fa-eye-slash"}`}></i>
                         </div>
                     </div>
