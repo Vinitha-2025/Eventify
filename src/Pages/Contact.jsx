@@ -69,7 +69,8 @@ function Contact(){
                         </form>
                         <p className="text-xs text-center text-violet-200 mt-4">
                             <i className="fa-solid fa-circle-info mr-1"></i>
-                            <a href="mailto:eventifyhelpcenter@gmail.com" className="underline hover:text-white">eventifyhelpcenter@gmail.com</a>
+                            Your message will be sent directly to our support inbox at 
+                            <a href="mailto:eventifyhelpcenter@gmail.com" className="underline hover:text-white"> eventifyhelpcenter@gmail.com </a>.
                             We will reply to the email address you provide.
                         </p>
                     </section>
